@@ -74,6 +74,7 @@ jobs:
           ci_msi_pins={
               ("build-20261127.44","AlgeADManager-1.0.1-20261127.44-x64.msi"),
               ("build-20261127.49","AlgeADManager-1.0.1-20261127.49-UI-from-20261127.44-x64.msi"),
+              ("build-20261129.01","AlgeADManager-1.0.1-20261129.01-x64.msi"),
           } if name=="algeadmanager-releases" else set()
           plan=[(r,a) for r in active if r["tag_name"] not in keep for a in r["assets"] if installer(a) and (r["tag_name"],a["name"]) not in ci_msi_pins]
           print("Retained tags:",", ".join(sorted(keep)),flush=True)
