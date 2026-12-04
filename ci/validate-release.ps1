@@ -31,7 +31,9 @@ function Check-Manifest {
    if ($m.tag -notmatch '^build-(\d{8}\.\d{2})$') { throw 'Tag AD inválida.' }
    $build = $Matches[1]
    $safeBuild = [regex]::Escape($build)
-   $prefix = "^AlgeADManager-1\.0\.1-$safeBuild"
+   if ($m.title -notmatch "^AlgeAD Manager (\d+\.\d+\.\d+) - $safeBuild$") { throw 'Título e versão AD inconsistentes.' }
+   $safeVersion = [regex]::Escape($Matches[1])
+   $prefix = "^AlgeADManager-$safeVersion-$safeBuild"
    $patterns = @("$prefix-x64\.msi$", "$prefix-Portable-x64\.zip$", "$prefix-Portable-x64\.exe$", "$prefix-Setup-x64\.exe$", "^AlgeADManager-Base-$safeBuild-[a-f0-9]{64}\.json$", '^SHA256SUMS\.txt$')
   }
   'adm' {

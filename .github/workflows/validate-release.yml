@@ -2,7 +2,7 @@ name: Validar e publicar instalador
 on:
   push:
     branches: [main]
-    paths: ['ci/request.json']
+    paths: ['ci/request.json', 'ci/validate-release.ps1', '.github/workflows/validate-release.yml']
   workflow_dispatch:
 permissions:
   contents: write
